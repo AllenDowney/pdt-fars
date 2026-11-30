@@ -63,14 +63,20 @@ dimensions:
       Each release is one data year: the fatal crashes of that calendar year. NHTSA publishes a
       year's files twice: an Annual Report File after the year ends, and about a year later a
       final file with added cases and updates. NHTSA also revises final files later (2017's
-      release note lists updates to 2022).
+      release note lists updates to 2022). The 2024 files here are the Annual Report File: the
+      1975-2024 manual (April 2026) titles a table "2001-2023 Final Files and 2024 Annual Report
+      File" (p. C-16), and the files predate it. The 2017 files are a final file. The manual
+      (Appendix G, p. G-2) says that elements depending on outside records, such as driver
+      licensing files, toxicology results and medical examiner reports, have "a greater
+      proportion of 'Unknown' values in the ARF than in the final file", so their unknown rates
+      in 2024 aren't comparable with 2017's.
 design:
   note: >-
     FARS is a census of fatal crashes, not a sample, so its files have no weights, strata or
     clusters: counts are totals.
 releases:
   - id: "2024"
-    label: FARS 2024 national data files
+    label: FARS 2024 national data files (Annual Report File)
     status: current
     sources: [fars-manual-1975-2024, fars-2024-csv]
     tables:

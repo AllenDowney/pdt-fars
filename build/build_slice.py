@@ -47,8 +47,8 @@ META = ROOT / "metadata"
 
 MANUAL = "fars-manual-1975-2024"
 RULE_VERSION = "0.1"
-MISSING_RULE_VERSION = "0.4"  # fars_missing_from_labels; 0.2 types "Unknown" as unknown (STANDARD.md §4.2), not dk;
-                              # 0.3: the note says only what the labels say; 0.4: exact labels only (Task 81)
+MISSING_RULE_VERSION = "0.5"  # fars_missing_from_labels; 0.2 types "Unknown" as unknown (STANDARD.md §4.2), not dk;
+                              # 0.3: the note says only what the labels say; 0.4: exact labels only; 0.5: not applicable as inap (Task 81)
 
 # ------------------------------------------------------------ the manual
 
@@ -256,6 +256,8 @@ MISSING_LABELS = {
     "unknown hours": ["unknown"],
     "unknown body type": ["unknown"],
     "unknown if helmet worn": ["unknown"],
+    "not applicable": ["inap"],                      # 0.5 (Task 81): ROLLOVER 8, motored cycles
+    "not a motor vehicle occupant": ["inap"],        # REST_USE 96, non-motorists
 }
 # A trailing year note, "(Since 2018)" or "(1975-2009)", whole or cut off where the manual's line wraps.
 LABEL_YEARS = re.compile(r"\s*\((?:since|\d{4})[^)]*\)?\s*$", re.I)
@@ -353,7 +355,8 @@ def build_variable(name, table, spec, rel, measure, element, counts, data_labels
                                       "note": "The manual doesn't mark which codes are missing or define them, so the "
                                               "kind and type come from the label: 'Not Reported' as no value recorded, "
                                               "'Unknown' and 'Reported as Unknown' as recorded as unknown in the "
-                                              "State's records. A label naming a category of unknown detail, such as "
+                                              "State's records, 'Not Applicable' and 'Not a Motor Vehicle Occupant' "
+                                              "as not applicable. A label naming a category of unknown detail, such as "
                                               "'Unknown Bus Type', is a value."}})
         else:
             values.append({"code": code, "label": label, "kind": "valid"})

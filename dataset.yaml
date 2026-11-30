@@ -11,7 +11,7 @@ url: https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars
 scope: >-
   chosen for common traffic-safety analyses from four of NHTSA's 30 data files (crashes,
   vehicles in transport, people, and parked or working vehicles), with the identifiers that link
-  the files
+  the files, for two data years, 2017 and 2024 (not the years between)
 description: >
   FARS is NHTSA's census of fatal motor vehicle crashes in the 50 States, the District of
   Columbia and Puerto Rico since 1975. A crash is included when it involved a motor vehicle
@@ -33,7 +33,9 @@ terms:
   url: https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars
   summary: >
     The manual's disclaimer says NHTSA distributes it "in the interest of information
-    exchange", and its distribution statement says it "is available to the public". It says
+    exchange", and its distribution statement says it "is available to the public from the DOT,
+    National Highway Traffic Safety Administration, National Center for Statistics and Analysis,
+    https://crashstats.nhtsa.dot.gov". It says
     the FARS files include no personal identifying information, such as names, addresses or
     social security numbers. It states no license or restriction on using or sharing the
     files. NHTSA's website couldn't be read by automated tools (2026-11-29), so any terms
@@ -65,7 +67,8 @@ dimensions:
       final file with added cases and updates. NHTSA also revises final files later (2017's
       release note lists updates to 2022). The 2024 files here are the Annual Report File: the
       1975-2024 manual (April 2026) titles a table "2001-2023 Final Files and 2024 Annual Report
-      File" (p. C-16), and the files predate it. The 2017 files are a final file. The manual
+      File" (p. C-16), and the CSV files in pdt-fars's 2024 zip are dated 2025-11-20, before the
+      manual. The 2017 files are a final file. The manual
       (Appendix G, p. G-2) says that elements depending on outside records, such as driver
       licensing files, toxicology results and medical examiner reports, have "a greater
       proportion of 'Unknown' values in the ARF than in the final file", so their unknown rates
@@ -77,6 +80,7 @@ design:
 releases:
   - id: "2024"
     label: FARS 2024 national data files (Annual Report File)
+    note: "The 1975-2024 manual (April 2026, p. C-16) titles a table \"Fatality Analysis Reporting System (FARS) 2001-2023 Final Files and 2024 Annual Report File\"."
     status: current
     sources: [fars-manual-1975-2024, fars-2024-csv]
     tables:

@@ -132,7 +132,7 @@ Keys and references in dataset.yaml, checked against the data:
 - `person/PER_TYP`: labels_changed. 
 - `person/SEAT_POS`: codes_changed, labels_changed. 
 - `person/REST_USE`: codes_changed, labels_changed. The manual (p. 303): “Starting in 2019 helmet use is captured as part of the data element “Helmet Use.””; Checked in the data, 2026-11-29: in 2024, code 20 (None Used/Not Applicable) includes motorcyclists, whose helmet use is in HELM_USE (not included here): among the 23,865 people coded 20, HELM_USE is 5 (DOT-compliant helmet) for 2,301 and 17 (no helmet) for 2,797. In 2017, helmet use had its own codes in REST_USE (5, 16, 17, 19, 29: 6,314 people), and 16,523 people were coded 20.
-- `person/DRINKING`: labels_changed. Checked in the data, 2026-11-29: among drivers (PER_TYP 1), code 8 (Not Reported) rose from 11.9% in 2017 to 24.1% in 2024, and code 0 (No) fell from 60.7% to 51.0%. The documentation doesn't explain the change; the 2024 files are the Annual Report File.
+- `person/DRINKING`: labels_changed. Checked in the data, 2026-11-29: among drivers (PER_TYP 1), code 8 (Not Reported) rose from 11.9% in 2017 to 24.1% in 2024, and code 0 (No) fell from 60.7% to 51.0%. The change is in a few States: the median State's share of code 8 rose by under 1 point, while Arizona, Iowa, Ohio, Oklahoma, Oregon and South Carolina went from under 10% to 63-87%. The documentation doesn't explain it, and the manual's list of elements with more unknowns in the Annual Report File (Appendix G, p. G-2) doesn't include Police Reported Alcohol Involvement.
 - `parkwork/PBODYTYP`: codes_changed, labels_changed. 
 - `parkwork/PHARM_EV`: codes_changed, labels_changed. 
 

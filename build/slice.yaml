@@ -72,11 +72,17 @@ data_notes:
     The 2024 files are NHTSA's Annual Report File and 2017's a final file. The manual (Appendix G,
     p. G-2) lists Alcohol Test among the elements that have "a greater proportion of 'Unknown' values
     in the ARF than in the final file", and DR_DRINK is derived from it (Appendix B, p. B-5). Checked in
-    the data, 2026-11-29: DR_DRINK is 1 for 18.0% of vehicles in 2017 and 16.5% in 2024.
+    the data, 2026-11-29: DR_DRINK is 1 for 18.0% of vehicles in 2017 and 16.5% in 2024. Code 0 (No)
+    doesn't mean a driver tested and found sober: by the derivation, it is every vehicle without a
+    driver who had a positive test or police-reported alcohol involvement, including drivers not
+    tested.
   person/DRINKING: >-
     Checked in the data, 2026-11-29: among drivers (PER_TYP 1), code 8 (Not Reported) rose from 11.9%
-    in 2017 to 24.1% in 2024, and code 0 (No) fell from 60.7% to 51.0%. The documentation doesn't
-    explain the change; the 2024 files are the Annual Report File.
+    in 2017 to 24.1% in 2024, and code 0 (No) fell from 60.7% to 51.0%. The change is in a few States:
+    the median State's share of code 8 rose by under 1 point, while Arizona, Iowa, Ohio, Oklahoma,
+    Oregon and South Carolina went from under 10% to 63-87%. The documentation doesn't explain it, and
+    the manual's list of elements with more unknowns in the Annual Report File (Appendix G, p. G-2)
+    doesn't include Police Reported Alcohol Involvement.
   person/REST_USE: >-
     Checked in the data, 2026-11-29: in 2024, code 20 (None Used/Not Applicable) includes motorcyclists,
     whose helmet use is in HELM_USE (not included here): among the 23,865 people coded 20, HELM_USE is 5

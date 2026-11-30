@@ -68,7 +68,7 @@ dimensions:
       release note lists updates to 2022). The 2024 files here are the Annual Report File: the
       1975-2024 manual (April 2026) titles a table "2001-2023 Final Files and 2024 Annual Report
       File" (p. C-16), and the CSV files in pdt-fars's 2024 zip are dated 2025-11-20, before the
-      manual. The 2017 files are a final file. The manual
+      manual; the zip has no release note. The 2017 files are a final file. The manual
       (Appendix G, p. G-2) says that elements depending on outside records, such as driver
       licensing files, toxicology results and medical examiner reports, have "a greater
       proportion of 'Unknown' values in the ARF than in the final file", so their unknown rates
@@ -88,8 +88,11 @@ releases:
         label: Crashes (ACCIDENT data file)
         description: >
           One row per fatal crash in the 50 States and the District of Columbia. ST_CASE
-          identifies the crash within the data year (the State's code followed by a case
-          number), so files from several years need YEAR and ST_CASE together. FATALS is the
+          identifies the crash within the data year (the State's code followed by a
+          four-digit case number), so files from several years need YEAR and ST_CASE
+          together. It's stored as a number, so for States 1 to 9 it has five digits:
+          take the State from STATE, or from ST_CASE // 10000, not from its first two
+          characters. FATALS is the
           number of people in the crash with a fatal injury (INJ_SEV 4 in the person file).
         sources: [fars-manual-1975-2024, fars-2024-csv]
         key: [ST_CASE]
@@ -165,8 +168,11 @@ releases:
         label: Crashes (ACCIDENT data file)
         description: >
           One row per fatal crash in the 50 States and the District of Columbia. ST_CASE
-          identifies the crash within the data year (the State's code followed by a case
-          number), so files from several years need YEAR and ST_CASE together. FATALS is the
+          identifies the crash within the data year (the State's code followed by a
+          four-digit case number), so files from several years need YEAR and ST_CASE
+          together. It's stored as a number, so for States 1 to 9 it has five digits:
+          take the State from STATE, or from ST_CASE // 10000, not from its first two
+          characters. FATALS is the
           number of people in the crash with a fatal injury (INJ_SEV 4 in the person file).
         sources: [fars-manual-1975-2024, fars-2017-csv]
         key: [ST_CASE]

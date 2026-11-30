@@ -23,7 +23,7 @@ description: >
   Report File lacked. NHTSA's national files, used here, cover the 50 States and the District of
   Columbia; Puerto Rico's crashes are in separate files (NHTSA's 2017 release note), and no row
   in either year's files has Puerto Rico's STATE code, 43.
-# The manual's own suggested citation (it names no citation for the data files).
+citation_note: NHTSA's suggested citation for its FARS manual; it gives none for the data files
 citation: >
   National Center for Statistics and Analysis. (2026, April). Fatality Analysis
   Reporting System analytical user's manual, 1975-2024 (Report No. DOT HS 813

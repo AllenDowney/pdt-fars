@@ -123,14 +123,14 @@ Keys and references in dataset.yaml, checked against the data:
 - `accident/HARM_EV`: codes_changed, labels_changed. 
 - `accident/MAN_COLL`: labels_changed. 
 - `vehicle/BODY_TYP`: codes_changed, labels_changed. 
-- `vehicle/ROLLOVER`: codes_changed. The manual (p. 167): “Starting in 2022 this data element is derived from the “Sequence of Events” data element for each vehicle with an event equal to 01.”
+- `vehicle/ROLLOVER`: codes_changed. The manual (p. 167): “Starting in 2022 this data element is derived from the “Sequence of Events” data element for each vehicle with an event equal to 01.”; Checked in the data, 2026-11-29: in 2024, all 6,202 vehicles coded 8 (Not Applicable) are motored cycles (BODY_TYP 80-89), and 6,202 of the 6,365 motored cycles are coded 8 (134 are 0, 29 are 3); in 2017, 5,360 of the 5,381 motored cycles were coded 0 (No Rollover). So 0 mostly covers motored cycles in 2017 and mostly doesn't in 2024, and 2017's codes 1, 2 and 9 (6,668, 1,064 and 411 vehicles) have no counterpart but 3 (Rollover, 7,496 in 2024).
 - `vehicle/DEFORMED`: codes_changed, labels_changed. 
 - `vehicle/SPEEDREL`: labels_changed. 
 - `person/AGE`: labels_changed. 
 - `person/SEX`: labels_changed. 
 - `person/PER_TYP`: labels_changed. 
 - `person/SEAT_POS`: codes_changed, labels_changed. 
-- `person/REST_USE`: codes_changed, labels_changed. The manual (p. 303): “Starting in 2019 helmet use is captured as part of the data element “Helmet Use.””
+- `person/REST_USE`: codes_changed, labels_changed. The manual (p. 303): “Starting in 2019 helmet use is captured as part of the data element “Helmet Use.””; Checked in the data, 2026-11-29: in 2024, code 20 (None Used/Not Applicable) includes motorcyclists, whose helmet use is in HELM_USE (not included here): among the 23,865 people coded 20, HELM_USE is 5 (DOT-compliant helmet) for 2,301 and 17 (no helmet) for 2,797. In 2017, helmet use had its own codes in REST_USE (5, 16, 17, 19, 29: 6,314 people), and 16,523 people were coded 20.
 - `person/DRINKING`: labels_changed. 
 - `parkwork/PBODYTYP`: codes_changed, labels_changed. 
 - `parkwork/PHARM_EV`: codes_changed, labels_changed. 

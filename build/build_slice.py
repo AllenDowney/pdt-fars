@@ -637,6 +637,9 @@ def build_links(spec, histories, records):
             documented = (spec.get("documented_changes") or {}).get(f"{h['table']}/{nb}")
             if documented:
                 changes.append(f"the manual ({documented['location']}): “{documented['quote']}”")
+            observed = (spec.get("data_notes") or {}).get(f"{h['table']}/{nb}")
+            if observed:
+                changes.append(" ".join(observed.split()))
             if changes:
                 note = "; ".join(changes)
                 link["note"] = note[0].upper() + note[1:] + ("" if note.endswith(("”", ".")) else ".")

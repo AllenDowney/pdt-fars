@@ -1,16 +1,27 @@
 standard_version: "0.1"
 id: fars
 title: Fatality Analysis Reporting System
+short_title: FARS
 kind: administrative   # STANDARD.md §2.1: survey, administrative or portal
 publisher:
   name: National Highway Traffic Safety Administration (NHTSA), National Center for Statistics and Analysis
+  short_name: NHTSA
   url: https://www.nhtsa.gov/
 url: https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars
+scope: >-
+  chosen for common traffic-safety analyses from four of NHTSA's 30 data files (crashes,
+  vehicles in transport, people, and parked or working vehicles), with the identifiers that link
+  the files
 description: >
-  A census of fatal motor vehicle crashes in the 50 States, the District of
-  Columbia and Puerto Rico since 1975, coded from police reports and other
-  records. Not a survey: there are no questions, and "unknown" means the
-  records didn't say.
+  FARS is NHTSA's census of fatal motor vehicle crashes in the 50 States, the District of
+  Columbia and Puerto Rico since 1975. A crash is included when it involved a motor vehicle
+  traveling on a trafficway customarily open to the public and resulted in the death of a
+  motorist or a non-motorist within 30 days. State employees, FARS analysts, code each crash from
+  police crash reports, death certificates, vehicle registration and driver licensing files, and
+  other state records. Nothing is asked of anyone, and there are no sampling weights: every
+  qualifying crash is in the files. NHTSA's national files, used here, cover the 50 States and
+  the District of Columbia; Puerto Rico's crashes are in separate files.
+# The manual's own suggested citation (it names no citation for the data files).
 citation: >
   National Center for Statistics and Analysis. (2026, April). Fatality Analysis
   Reporting System analytical user's manual, 1975-2024 (Report No. DOT HS 813
@@ -19,17 +30,26 @@ citation: >
 terms:
   url: https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars
   summary: >
-    The manual's disclaimer says NHTSA distributes it "in the interest of
-    information exchange" and that it "is available to the public"; it states no
-    license or restriction, and FARS is a US government work. nhtsa.gov blocks
-    scripts and headless browsers, so the site itself wasn't read. Allen Downey
-    decided everything may ship.
+    The manual's disclaimer says NHTSA distributes it "in the interest of information
+    exchange", and its distribution statement says it "is available to the public". It says
+    the FARS files include no personal identifying information, such as names, addresses or
+    social security numbers. It states no license or restriction on using or sharing the
+    files. NHTSA's website couldn't be read by automated tools (2026-11-29), so any terms
+    stated there weren't checked.
+  basis: >
+    NHTSA's National Center for Statistics and Analysis, a federal agency, publishes the FARS
+    data files and the manual, and works of the US government have no copyright (17 U.S.C.
+    105). The records are coded by state employees under NHTSA's cooperative agreements with
+    each State and published by NHTSA; this basis rests on reading them as a federal
+    publication. NHTSA's website terms weren't read, because nhtsa.gov refuses automated
+    access. So the data, the documentation and pdt-fars's records of them may be shared,
+    citing NHTSA as the source.
   data: ship
   documentation: ship
   metadata: ship
   llm_processing: allowed
   reviewed_by: Allen Downey
-  reviewed_on: "2026-11-19"
+  reviewed_on: "2026-11-29"
 naming:
   case: upper
   note: SAS names, e.g. LGT_COND. The CSV files add a label column for most coded columns (LGT_CONDNAME).
@@ -37,6 +57,15 @@ dimensions:
   wave:
     label: data year
     column: YEAR
+    note: >-
+      Each release is one data year: the fatal crashes of that calendar year. NHTSA publishes a
+      year's files twice: an Annual Report File after the year ends, and about a year later a
+      final file with added cases and updates. NHTSA also revises final files later (2017's
+      release note lists updates to 2022).
+design:
+  note: >-
+    FARS is a census of fatal crashes, not a sample, so its files have no weights, strata or
+    clusters: counts are totals.
 releases:
   - id: "2024"
     label: FARS 2024 national data files
@@ -45,7 +74,11 @@ releases:
     tables:
       - id: accident
         label: Crashes (ACCIDENT data file)
-        description: One row per fatal crash.
+        description: >
+          One row per fatal crash in the 50 States and the District of Columbia. ST_CASE
+          identifies the crash within the data year (the State's code followed by a case
+          number), so files from several years need YEAR and ST_CASE together. FATALS is the
+          number of people in the crash with a fatal injury (INJ_SEV 4 in the person file).
         sources: [fars-manual-1975-2024, fars-2024-csv]
         key: [ST_CASE]
       - id: vehicle
@@ -60,10 +93,11 @@ releases:
         label: People (PERSON data file)
         description: >
           One row per person involved: occupants of motor vehicles, and
-          non-motorists. (ST_CASE, VEH_NO) refers to the vehicle table for
+          non-motorists. (ST_CASE, VEH_NO) refers to the VEHICLE file for
           occupants of vehicles in transport (PER_TYP 1, 2, 9) and to the
-          parkwork table for occupants of parked or working vehicles (PER_TYP 3);
-          VEH_NO is 0 for non-motorists.
+          PARKWORK file for occupants of parked or working vehicles (PER_TYP 3);
+          VEH_NO is 0 for non-motorists. Everyone involved has a row, killed or not, though
+          the manual notes that some States don't always record people who weren't injured.
         sources: [fars-manual-1975-2024, fars-2024-csv]
         key: [ST_CASE, VEH_NO, PER_NO]
         references:
@@ -79,7 +113,7 @@ releases:
         label: Parked and working vehicles (PARKWORK data file)
         description: >
           One row per parked or working motor vehicle involved in a crash. Its
-          VEH_NO values don't overlap the vehicle table's in the same crash.
+          VEH_NO values don't overlap the VEHICLE file's in the same crash.
           Replaced the VEHNIT file in 2010.
         sources: [fars-manual-1975-2024, fars-2024-csv]
         key: [ST_CASE, VEH_NO]
@@ -114,7 +148,11 @@ releases:
     tables:
       - id: accident
         label: Crashes (ACCIDENT data file)
-        description: One row per fatal crash.
+        description: >
+          One row per fatal crash in the 50 States and the District of Columbia. ST_CASE
+          identifies the crash within the data year (the State's code followed by a case
+          number), so files from several years need YEAR and ST_CASE together. FATALS is the
+          number of people in the crash with a fatal injury (INJ_SEV 4 in the person file).
         sources: [fars-manual-1975-2024, fars-2017-csv]
         key: [ST_CASE]
       - id: vehicle
@@ -129,10 +167,11 @@ releases:
         label: People (PERSON data file)
         description: >
           One row per person involved: occupants of motor vehicles, and
-          non-motorists. (ST_CASE, VEH_NO) refers to the vehicle table for
+          non-motorists. (ST_CASE, VEH_NO) refers to the VEHICLE file for
           occupants of vehicles in transport (PER_TYP 1, 2, 9) and to the
-          parkwork table for occupants of parked or working vehicles (PER_TYP 3);
-          VEH_NO is 0 for non-motorists.
+          PARKWORK file for occupants of parked or working vehicles (PER_TYP 3);
+          VEH_NO is 0 for non-motorists. Everyone involved has a row, killed or not, though
+          the manual notes that some States don't always record people who weren't injured.
         sources: [fars-manual-1975-2024, fars-2017-csv]
         key: [ST_CASE, VEH_NO, PER_NO]
         references:
@@ -148,7 +187,7 @@ releases:
         label: Parked and working vehicles (PARKWORK data file)
         description: >
           One row per parked or working motor vehicle involved in a crash. Its
-          VEH_NO values don't overlap the vehicle table's in the same crash.
+          VEH_NO values don't overlap the VEHICLE file's in the same crash.
           Replaced the VEHNIT file in 2010.
         sources: [fars-manual-1975-2024, fars-2017-csv]
         key: [ST_CASE, VEH_NO]

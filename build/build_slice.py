@@ -47,7 +47,8 @@ META = ROOT / "metadata"
 
 MANUAL = "fars-manual-1975-2024"
 RULE_VERSION = "0.1"
-MISSING_RULE_VERSION = "0.2"  # fars_missing_from_labels; 0.2 types "Unknown" as unknown (STANDARD.md §4.2), not dk
+MISSING_RULE_VERSION = "0.4"  # fars_missing_from_labels; 0.2 types "Unknown" as unknown (STANDARD.md §4.2), not dk;
+                              # 0.3: the note says only what the labels say; 0.4: exact labels only (Task 81)
 
 # ------------------------------------------------------------ the manual
 
@@ -240,20 +241,30 @@ def current_codes(element):
 # Rule fars_missing_from_labels: the manual doesn't mark missing codes. FARS is
 # a census coded from police reports, not a survey, so "Unknown" means the
 # records didn't say: the type `unknown`, not `dk`.
+# Rule fars_missing_from_labels 0.4: a code is missing only when its label says the whole value is
+# unknown or wasn't reported. A label that names a category of unknown detail ("Unknown Bus Type",
+# "Unknown Fixed Object", PER_TYP 9 "Unknown Occupant Type in a Motor Vehicle In-Transport") is a
+# value: it says the vehicle was a bus, the object was fixed, the person an occupant (0.3 and earlier
+# typed every label starting with "Unknown" as missing; Task 81).
 MISSING_LABELS = {
     "not reported": ["no_answer"],
     "reported as unknown": ["unknown"],
     "unknown": ["unknown"],
+    "unknown/reported as unknown": ["unknown"],
+    "unknown (police reported)": ["unknown"],
+    "unknown/not reported": ["unknown", "no_answer"],
+    "unknown hours": ["unknown"],
+    "unknown body type": ["unknown"],
+    "unknown if helmet worn": ["unknown"],
 }
+# A trailing year note, "(Since 2018)" or "(1975-2009)", whole or cut off where the manual's line wraps.
+LABEL_YEARS = re.compile(r"\s*\((?:since|\d{4})[^)]*\)?\s*$", re.I)
 
 
 def missing_types(label):
-    key = label.strip().lower()
-    if key in MISSING_LABELS:
-        return MISSING_LABELS[key]
-    if key.startswith("unknown") or key.startswith("reported as unknown"):
-        return ["unknown"]
-    return None
+    """The missing types of a code with this manual label, or None for a value."""
+    key = LABEL_YEARS.sub("", label.strip()).lower()
+    return MISSING_LABELS.get(key)
 
 
 # ----------------------------------------------------------------- build
@@ -339,8 +350,11 @@ def build_variable(name, table, spec, rel, measure, element, counts, data_labels
             values.append({"code": code, "label": label, "kind": "missing", "missing_types": types,
                            "origin": {"origin": "rule", "rule": "fars_missing_from_labels", "rule_version": MISSING_RULE_VERSION,
                                       "source": MANUAL,
-                                      "note": "The manual doesn't mark missing codes; kind and type from the label. "
-                                              "FARS is coded from police reports, so 'Unknown' means the report didn't say."}})
+                                      "note": "The manual doesn't mark which codes are missing or define them, so the "
+                                              "kind and type come from the label: 'Not Reported' as no value recorded, "
+                                              "'Unknown' and 'Reported as Unknown' as recorded as unknown in the "
+                                              "State's records. A label naming a category of unknown detail, such as "
+                                              "'Unknown Bus Type', is a value."}})
         else:
             values.append({"code": code, "label": label, "kind": "valid"})
     if ranges:
@@ -565,7 +579,7 @@ def compare_with_data(histories, release, data):
     return counts, lines
 
 
-LINK_RULE_VERSION = "0.1"
+LINK_RULE_VERSION = "0.2"   # 0.2: a note only for a code renumbered for the same row of the manual (Task 81)
 SINCE_NOTE = re.compile(r"\(Since (\d{4})\)", re.I)
 
 
@@ -597,28 +611,26 @@ def build_links(spec, histories, records):
             recoded = [k for k in ca.keys() & cb.keys() if ca[k] != cb[k]]
             if set(la) != set(lb) or recoded:
                 relations.append("codes_changed")
-                changes += [f"{h['attributes'][k]['label']!r}: {ca[k]} -> {cb[k]}" for k in recoded]
-                if set(la) - set(lb):
-                    changes.append(f"dropped {sorted(set(la) - set(lb), key=str)}")
-                if set(lb) - set(la):
-                    changes.append(f"added {sorted(set(lb) - set(la), key=str)}")
+                # A code that moved for the same row of the manual: the records alone would show a code
+                # dropped and another added. Codes added or dropped the changes page lists itself.
+                changes += [f"the manual's row {h['attributes'][k]['label']!r} is code {ca[k]} in {a} and "
+                            f"{cb[k]} in {b}" for k in recoded]
             relabeled = [c for c in la.keys() & lb.keys() if la[c] != lb[c]]
             noted = [c for c in la.keys() & lb.keys() if la[c] == lb[c]
                      and any(ya < int(y) <= yb for y in SINCE_NOTE.findall(la[c]))]
             if relabeled or noted:
+                # Relabeled codes, and labels the manual dates with "(Since YEAR)", the changes page lists
+                # itself from the records, so they don't go in the note.
                 relations.append("labels_changed")
-                changes += [f"code {c}: {la[c]!r} -> {lb[c]!r}" for c in sorted(relabeled, key=str)]
-                changes += [f"code {c}: {la[c]!r} notes a change" for c in sorted(noted, key=str)]
             link = {"from": {"release": a, "table": h["table"], "name": na},
                     "to": {"release": b, "table": h["table"], "name": nb},
                     "relations": relations or ["same_item"],
                     "origin": {"origin": "rule", "rule": "fars_links_from_history", "rule_version": LINK_RULE_VERSION,
                                "source": MANUAL,
-                               "note": f"From the code history {h['id']} (metadata/histories.jsonl): the manual's "
-                                       f"columns for {a} and {b}."}}
+                               "note": f"The manual's codes for {na} in {a} and {nb} in {b}, from its table of "
+                                       "the element's codes by year."}}
             if changes:
-                more = f"; and {len(changes) - 8} more" if len(changes) > 8 else ""
-                link["note"] = "; ".join(changes[:8]) + more
+                link["note"] = "; ".join(changes) + "."
             links.append(link)
     return links
 

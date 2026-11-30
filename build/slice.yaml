@@ -43,11 +43,29 @@ tables:
     file: PARKWORK
     variables: [ST_CASE, VEH_NO, PTYPE, PNUMOCCS, PDEATHS, PMODYEAR, PBODYTYP, PHARM_EV]
 
+# Changes between the releases that the manual states in an element's notes, quoted (Task 81). They go in
+# the link's note, so the changes page lists them; the records keep the manual's whole note.
+documented_changes:
+  person/REST_USE:
+    quote: "Starting in 2019 helmet use is captured as part of the data element “Helmet Use.”"
+    location: p. 303
+  vehicle/ROLLOVER:
+    quote: "Starting in 2022 this data element is derived from the “Sequence of Events” data element for each vehicle with an event equal to 01."
+    location: p. 167
+
+# Text from elsewhere in the manual that a variable's own entry leaves out, quoted (Task 81).
+extra_notes:
+  vehicle/DR_DRINK:
+    quote: "That is, if it is a vehicle where “Person Type” equals 1 (Driver of a Motor Vehicle In-Transport), and “Police Reported Alcohol Involvement” equals 1 (Yes, Alcohol Involved) or “Alcohol Test Result” is greater than 0 and less than 95 (prior to 2015)/995 (2015 and later), then 1 (Drinking), otherwise 0 (No Drinking)."
+    location: "Appendix B: Rules for Derived Data Elements, p. B-5"
+
 measure:
   identifier: [ST_CASE, VEH_NO, PER_NO]
   continuous: [AGE, MOD_YEAR, PMODYEAR, YEAR, HOUR]
   count: [FATALS, PERSONS, VE_TOTAL, PNUMOCCS, PDEATHS]
-  ordinal: [INJ_SEV, DEFORMED]
-  categorical: [STATE, MONTH, DAY_WEEK, RUR_URB, LGT_COND, WEATHER, HARM_EV, MAN_COLL, BODY_TYP,
+  # INJ_SEV is categorical, not ordinal: codes 5 (Injured, Severity Unknown) and 6 (Died Prior to Crash)
+  # aren't points on the KABCO scale (Task 81).
+  ordinal: [DEFORMED]
+  categorical: [INJ_SEV, STATE, MONTH, DAY_WEEK, RUR_URB, LGT_COND, WEATHER, HARM_EV, MAN_COLL, BODY_TYP,
                 ROLLOVER, SPEEDREL, DR_DRINK, SEX, PER_TYP, SEAT_POS, REST_USE, DRINKING,
                 PTYPE, PBODYTYP, PHARM_EV]

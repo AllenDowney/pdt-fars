@@ -408,6 +408,11 @@ def build_variable(name, table, spec, rel, measure, element, counts, data_labels
     if "valid_range" in record and not ranges:
         fields["valid_range"] = {"origin": "data_file", "source": rel["source"],
                                  "note": "Min and max of the values that occur."}
+    extra = (spec.get("extra_notes") or {}).get(f"{table}/{name}")
+    if extra:
+        record["notes"] = ((record.get("notes") or "") + f" {extra['location']}: “{extra['quote']}”").strip()
+        fields["notes"] = {"origin": "publisher", "source": MANUAL, "location": extra["location"],
+                           "note": "The element's Additional Information, then the text quoted from elsewhere in the manual."}
     record["provenance"] = {"record": {"origin": "publisher", "source": MANUAL}, "fields": fields}
     return record, report
 
@@ -629,8 +634,12 @@ def build_links(spec, histories, records):
                                "source": MANUAL,
                                "note": f"The manual's codes for {na} in {a} and {nb} in {b}, from its table of "
                                        "the element's codes by year."}}
+            documented = (spec.get("documented_changes") or {}).get(f"{h['table']}/{nb}")
+            if documented:
+                changes.append(f"the manual ({documented['location']}): “{documented['quote']}”")
             if changes:
-                link["note"] = "; ".join(changes) + "."
+                note = "; ".join(changes)
+                link["note"] = note[0].upper() + note[1:] + ("" if note.endswith(("”", ".")) else ".")
             links.append(link)
     return links
 

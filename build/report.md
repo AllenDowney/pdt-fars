@@ -123,14 +123,14 @@ Keys and references in dataset.yaml, checked against the data:
 - `accident/HARM_EV`: codes_changed, labels_changed. 
 - `accident/MAN_COLL`: labels_changed. 
 - `vehicle/BODY_TYP`: codes_changed, labels_changed. 
-- `vehicle/ROLLOVER`: codes_changed. 
+- `vehicle/ROLLOVER`: codes_changed. The manual (p. 167): “Starting in 2022 this data element is derived from the “Sequence of Events” data element for each vehicle with an event equal to 01.”
 - `vehicle/DEFORMED`: codes_changed, labels_changed. 
 - `vehicle/SPEEDREL`: labels_changed. 
 - `person/AGE`: labels_changed. 
 - `person/SEX`: labels_changed. 
 - `person/PER_TYP`: labels_changed. 
 - `person/SEAT_POS`: codes_changed, labels_changed. 
-- `person/REST_USE`: codes_changed, labels_changed. 
+- `person/REST_USE`: codes_changed, labels_changed. The manual (p. 303): “Starting in 2019 helmet use is captured as part of the data element “Helmet Use.””
 - `person/DRINKING`: labels_changed. 
 - `parkwork/PBODYTYP`: codes_changed, labels_changed. 
 - `parkwork/PHARM_EV`: codes_changed, labels_changed. 

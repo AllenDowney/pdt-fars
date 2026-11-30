@@ -18,9 +18,11 @@ description: >
   traveling on a trafficway customarily open to the public and resulted in the death of a
   motorist or a non-motorist within 30 days. State employees, FARS analysts, code each crash from
   police crash reports, death certificates, vehicle registration and driver licensing files, and
-  other state records. Nothing is asked of anyone, and there are no sampling weights: every
-  qualifying crash is in the files. NHTSA's national files, used here, cover the 50 States and
-  the District of Columbia; Puerto Rico's crashes are in separate files.
+  other state records. Nothing is asked of anyone, and there are no sampling weights: FARS is a
+  census, meant to include every qualifying crash, and a year's final file adds cases its Annual
+  Report File lacked. NHTSA's national files, used here, cover the 50 States and the District of
+  Columbia; Puerto Rico's crashes are in separate files (NHTSA's 2017 release note), and no row
+  in either year's files has Puerto Rico's STATE code, 43.
 # The manual's own suggested citation (it names no citation for the data files).
 citation: >
   National Center for Statistics and Analysis. (2026, April). Fatality Analysis
@@ -96,8 +98,11 @@ releases:
           non-motorists. (ST_CASE, VEH_NO) refers to the VEHICLE file for
           occupants of vehicles in transport (PER_TYP 1, 2, 9) and to the
           PARKWORK file for occupants of parked or working vehicles (PER_TYP 3);
-          VEH_NO is 0 for non-motorists. Everyone involved has a row, killed or not, though
-          the manual notes that some States don't always record people who weren't injured.
+          VEH_NO is 0 for non-motorists. People who weren't injured can be missing: the manual
+          says some States don't always record them, and that person records for bus occupants
+          are made only for drivers and injured occupants (Appendix G). So the person file
+          isn't a count of everyone involved; NHTSA's NUMOCCS (vehicle file, not included here) and
+          PNUMOCCS (parkwork file) give the number of occupants.
         sources: [fars-manual-1975-2024, fars-2024-csv]
         key: [ST_CASE, VEH_NO, PER_NO]
         references:
@@ -170,8 +175,11 @@ releases:
           non-motorists. (ST_CASE, VEH_NO) refers to the VEHICLE file for
           occupants of vehicles in transport (PER_TYP 1, 2, 9) and to the
           PARKWORK file for occupants of parked or working vehicles (PER_TYP 3);
-          VEH_NO is 0 for non-motorists. Everyone involved has a row, killed or not, though
-          the manual notes that some States don't always record people who weren't injured.
+          VEH_NO is 0 for non-motorists. People who weren't injured can be missing: the manual
+          says some States don't always record them, and that person records for bus occupants
+          are made only for drivers and injured occupants (Appendix G). So the person file
+          isn't a count of everyone involved; NHTSA's NUMOCCS (vehicle file, not included here) and
+          PNUMOCCS (parkwork file) give the number of occupants.
         sources: [fars-manual-1975-2024, fars-2017-csv]
         key: [ST_CASE, VEH_NO, PER_NO]
         references:

@@ -14,6 +14,8 @@ NHTSA's manual states no license or restriction on using or sharing the files. T
 
 ## How to get the data
 
+Start with [`USING.md`](USING.md): install the shared library and `load` variables by name, every release stacked, with a report of where each column came from.
+
 From NHTSA's FARS data downloads, in a browser (the site blocks scripts). [`sources.yaml`](sources.yaml) lists each file, where it goes in `data/raw/`, how to get it, and its checksum. To check what you have:
 
 ```bash

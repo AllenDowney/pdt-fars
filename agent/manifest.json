@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.4.1",
+ "pdt_version": "0.4.2",
  "inputs_sha256": "f2a30a53abf80329a1489f6787dfa0de153d8cfb08a3ad12f90618d876ce37b1",
- "generator_sha256": "1b0ddb12c6950d0a68a5a8bd7334347977df0b736af5af0dc30ac4dfc03565a9",
+ "generator_sha256": "cc3e2a5bd255a7a81368f454d6ccdd247fbe61ac41fb959dfa1423774bb91512",
  "dataset": "fars",
  "max_tokens": 20000,
  "shards": [

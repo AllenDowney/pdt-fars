@@ -408,9 +408,7 @@ def build_variable(name, table, spec, rel, measure, element, counts, data_labels
                                   "source": rel["source"]}
     if "measure" in record:
         fields["measure"] = hand
-    # The role's origin isn't written: v0.4.0's schema has no `role` in provenance.fields (reported to main,
-    # Task 82). role_of returns it, and slice.yaml's roles keep the manual's words.
-    record["role"], _ = role_of(name, table, year, spec, measure)
+    record["role"], fields["role"] = role_of(name, table, year, spec, measure)
     if "valid_range" in record and not ranges:
         fields["valid_range"] = {"origin": "data_file", "source": rel["source"],
                                  "note": "Min and max of the values that occur."}

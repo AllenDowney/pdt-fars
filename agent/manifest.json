@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.2.15",
+ "pdt_version": "0.3.1",
  "inputs_sha256": "4eb3f1f77da6dd697b75b2c64c0f20c9e82ee72444c6a0eeef38355816272253",
- "generator_sha256": "ef7c7df8b70c95d45792d6ad99e229093f75c627052a969f8c0c18056666a868",
+ "generator_sha256": "d27c38ec0f40c9aba200f8104e340ebfaf0785692f2a9cbc03f2b4658b5f77d0",
  "dataset": "fars",
  "max_tokens": 20000,
  "shards": [
@@ -165,7 +165,7 @@
      "path": "shards/table/2017-accident.jsonl",
      "form": "jsonl",
      "variables": 14,
-     "tokens": 7072
+     "tokens": 7071
     },
     {
      "path": "shards/table/2017-accident.txt",
@@ -326,7 +326,7 @@
   {
    "path": "variables.txt",
    "variables": 48,
-   "tokens": 2483
+   "tokens": 2482
   }
  ],
  "using": [

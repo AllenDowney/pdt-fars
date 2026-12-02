@@ -95,6 +95,25 @@ extra_notes:
     quote: "That is, if it is a vehicle where “Person Type” equals 1 (Driver of a Motor Vehicle In-Transport), and “Police Reported Alcohol Involvement” equals 1 (Yes, Alcohol Involved) or “Alcohol Test Result” is greater than 0 and less than 95 (prior to 2015)/995 (2015 and later), then 1 (Drinking), otherwise 0 (No Drinking)."
     location: "Appendix B: Rules for Derived Data Elements, p. B-5"
 
+# The role of the elements NHTSA computes from other elements rather than codes from the case
+# material (Task 82): `recode`, where the manual calls the element derived (Appendix B: Rules for
+# Derived Data Elements, or the element's own text). Each entry quotes the manual; `from` gives the
+# first data year it applies to, when the derivation began later. The build gives the identifiers
+# (measure: identifier) the role identifier, and every other element observed: FARS is records of
+# the crash, not answers.
+roles:
+  date: "2026-12-02"
+  author: Claude (PublicDataToolkit Task 82)
+  recode:
+    accident/FATALS: {quote: "derived by counting all people with “Injury Severity” of 4 in the crash", location: "Appendix B, p. B-3"}
+    accident/HARM_EV: {quote: "Starting in 2010 this data element is derived from the “Sequence of Events” data element", location: "Appendix B; the element's Additional Information"}
+    accident/WEATHER: {quote: "This derived data element records the prevailing atmospheric conditions", location: "Appendix B, p. B-4; the element's definition"}
+    accident/PERSONS: {quote: "It is the count of all people where “Person Type” is in (1, 2, 3, or 9)", location: "the element's Additional Information"}
+    vehicle/DR_DRINK: {quote: "Driver Drinking is derived as drivers that have (1) police-reported alcohol involvement, or (2) a positive alcohol test result", location: "Appendix B, p. B-4"}
+    vehicle/ROLLOVER: {quote: "Starting in 2022 this data element is derived from the “Sequence of Events” data element", location: "Appendix B; the element's Additional Information", from: 2022}
+    parkwork/PDEATHS: {quote: "This derived data element records the number of fatalities that occurred in this vehicle", location: "the element's definition"}
+    parkwork/PHARM_EV: {quote: "Parkwork.PHARM_EV", location: "Appendix B, listed with the derived elements (First Harmful Event)"}
+
 measure:
   identifier: [ST_CASE, VEH_NO, PER_NO]
   continuous: [AGE, MOD_YEAR, PMODYEAR, YEAR, HOUR]

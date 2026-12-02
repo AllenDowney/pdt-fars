@@ -408,6 +408,9 @@ def build_variable(name, table, spec, rel, measure, element, counts, data_labels
                                   "source": rel["source"]}
     if "measure" in record:
         fields["measure"] = hand
+    # The role's origin isn't written: v0.4.0's schema has no `role` in provenance.fields (reported to main,
+    # Task 82). role_of returns it, and slice.yaml's roles keep the manual's words.
+    record["role"], _ = role_of(name, table, year, spec, measure)
     if "valid_range" in record and not ranges:
         fields["valid_range"] = {"origin": "data_file", "source": rel["source"],
                                  "note": "Min and max of the values that occur."}
@@ -418,6 +421,25 @@ def build_variable(name, table, spec, rel, measure, element, counts, data_labels
                            "note": "The element's Additional Information, then the text quoted from elsewhere in the manual."}
     record["provenance"] = {"record": {"origin": "publisher", "source": MANUAL}, "fields": fields}
     return record, report
+
+
+ROLE_RULE, ROLE_RULE_VERSION = "fars_role", "0.1"
+
+
+def role_of(name, table, year, spec, measure):
+    """The record's role (STANDARD §4.1) and its origin: `recode` where slice.yaml's roles quote the manual
+    calling the element derived (by hand); else `identifier` for the keys and `observed` for the rest, by rule:
+    FARS records the crash, its vehicles and people; nothing in it is a respondent's answer."""
+    roles = spec.get("roles") or {}
+    r = (roles.get("recode") or {}).get(f"{table}/{name}")
+    if r and year >= r.get("from", 0):
+        return "recode", {"origin": "hand", "author": roles["author"], "date": roles["date"], "source": MANUAL,
+                          "location": r["location"], "note": f"NHTSA derives this element: “{r['quote']}”."}
+    rule = {"origin": "rule", "rule": ROLE_RULE, "rule_version": ROLE_RULE_VERSION}
+    if measure.get(name) == "identifier":
+        return "identifier", {**rule, "note": "A key column (measure identifier)."}
+    return "observed", {**rule, "note": "FARS is a census of crash records: an element NHTSA doesn't derive is coded "
+                                        "from the case material, not asked."}
 
 
 # ------------------------------------------------------------ histories

@@ -79,6 +79,7 @@ design:
     clusters: counts are totals.
 releases:
   - id: "2024"
+    kind: wave   # one data year (STANDARD §2.1)
     label: FARS 2024 national data files (Annual Report File)
     note: "The 1975-2024 manual (April 2026, p. C-16) titles a table \"Fatality Analysis Reporting System (FARS) 2001-2023 Final Files and 2024 Annual Report File\"."
     status: current
@@ -139,6 +140,7 @@ releases:
           - columns: [ST_CASE]
             table: accident
   - id: "2017"
+    kind: wave   # one data year (STANDARD §2.1)
     label: FARS 2017 national data files (final file, last updated 2022-03-02)
     status: current
     sources: [fars-manual-1975-2024, fars-2017-csv, fars-2017-release-note]

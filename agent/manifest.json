@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.3.2",
- "inputs_sha256": "4eb3f1f77da6dd697b75b2c64c0f20c9e82ee72444c6a0eeef38355816272253",
- "generator_sha256": "a960332552d78033c3b466d28999c233df687f01464ba183a6693141f561a91e",
+ "pdt_version": "0.4.0",
+ "inputs_sha256": "04c8dd9b7f80bbd50f27176976e7f0552b2bc42757804a3644fd5e80f1598c0b",
+ "generator_sha256": "e843f153432dd2d3b1c42ea05ecdd7c6f08e2404597e69466196f25343d97250",
  "dataset": "fars",
  "max_tokens": 20000,
  "shards": [
@@ -29,7 +29,7 @@
      "path": "shards/table/2024-accident.jsonl",
      "form": "jsonl",
      "variables": 14,
-     "tokens": 7109
+     "tokens": 7177
     },
     {
      "path": "shards/table/2024-accident.txt",
@@ -63,7 +63,7 @@
      "path": "shards/table/2024-vehicle.jsonl",
      "form": "jsonl",
      "variables": 8,
-     "tokens": 5200
+     "tokens": 5240
     },
     {
      "path": "shards/table/2024-vehicle.txt",
@@ -97,7 +97,7 @@
      "path": "shards/table/2024-person.jsonl",
      "form": "jsonl",
      "variables": 10,
-     "tokens": 4410
+     "tokens": 4461
     },
     {
      "path": "shards/table/2024-person.txt",
@@ -131,7 +131,7 @@
      "path": "shards/table/2024-parkwork.jsonl",
      "form": "jsonl",
      "variables": 8,
-     "tokens": 5038
+     "tokens": 5078
     },
     {
      "path": "shards/table/2024-parkwork.txt",
@@ -165,7 +165,7 @@
      "path": "shards/table/2017-accident.jsonl",
      "form": "jsonl",
      "variables": 14,
-     "tokens": 7071
+     "tokens": 7140
     },
     {
      "path": "shards/table/2017-accident.txt",
@@ -199,7 +199,7 @@
      "path": "shards/table/2017-vehicle.jsonl",
      "form": "jsonl",
      "variables": 8,
-     "tokens": 5166
+     "tokens": 5206
     },
     {
      "path": "shards/table/2017-vehicle.txt",
@@ -233,7 +233,7 @@
      "path": "shards/table/2017-person.jsonl",
      "form": "jsonl",
      "variables": 10,
-     "tokens": 4460
+     "tokens": 4511
     },
     {
      "path": "shards/table/2017-person.txt",
@@ -267,7 +267,7 @@
      "path": "shards/table/2017-parkwork.jsonl",
      "form": "jsonl",
      "variables": 8,
-     "tokens": 5003
+     "tokens": 5043
     },
     {
      "path": "shards/table/2017-parkwork.txt",
@@ -310,7 +310,7 @@
      "path": "shards/scale/yes-no.jsonl",
      "form": "jsonl",
      "variables": 2,
-     "tokens": 1129
+     "tokens": 1138
     },
     {
      "path": "shards/scale/yes-no.txt",

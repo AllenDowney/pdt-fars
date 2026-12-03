@@ -666,6 +666,9 @@ def build_links(spec, histories, records):
             if changes:
                 note = "; ".join(changes)
                 link["note"] = note[0].upper() + note[1:] + ("" if note.endswith(("”", ".")) else ".")
+                see_also = (spec.get("see_also") or {}).get(f"{h['table']}/{nb}")
+                if see_also:
+                    link["see_also"] = list(see_also)
             links.append(link)
     return links
 

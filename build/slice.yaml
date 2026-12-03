@@ -89,6 +89,12 @@ data_notes:
     (DOT-compliant helmet) for 2,301 and 17 (no helmet) for 2,797. In 2017, helmet use had its own codes in
     REST_USE (5, 16, 17, 19, 29: 6,314 people), and 16,523 people were coded 20.
 
+# Variables a link's note names, in the same file, to read with this one (the link's see_also; Task 82
+# phase 3). REST_USE's note names HELM_USE, which this slice doesn't include.
+see_also:
+  vehicle/ROLLOVER: [BODY_TYP]
+  person/DRINKING: [PER_TYP]
+
 # Text from elsewhere in the manual that a variable's own entry leaves out, quoted (Task 81).
 extra_notes:
   vehicle/DR_DRINK:
